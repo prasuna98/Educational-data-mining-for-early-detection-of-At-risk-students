@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Students | EduRisk AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #f1f6f9;
+      color: #1e1e2f;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #56416d;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 40px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .logo i {
+      margin-right: 10px;
+      font-size: 24px;
+      color: #ffd97d;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ffd97d;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .profile img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+    }
+
+    .dashboard {
+      padding: 2rem;
+      flex: 1;
+    }
+
+    .dashboard h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: #3e245f;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .card .value {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .branch-distribution, .recent-enrollments {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .branch-box, .enroll-box {
+      flex: 1;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      min-width: 280px;
+    }
+
+    .branch {
+      margin: 1rem 0;
+    }
+
+    .bar {
+      height: 10px;
+      background-color: #e0e0e0;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      border-radius: 6px;
+    }
+
+    .bar-cse span { width: 100%; background-color: #2196f3; }
+    .bar-ece span { width: 75%; background-color: #f44336; }
+    .bar-eee span { width: 63%; background-color: #ffeb3b; }
+    .bar-me span  { width: 63%; background-color: #9c27b0; }
+
+    .enroll-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1rem 0;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 0.5rem;
+    }
+
+    .enroll-item span {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    footer {
+      background-color: #4b3b6b;
+      color: white;
+      font-size: 0.9rem;
+      padding: 2rem;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .footer-column {
+      flex: 1;
+      min-width: 200px;
+      margin: 1rem;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 1rem;
+    }
+
+    .footer-column p, .footer-column a {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .footer-column a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #a78bfa;
+      text-align: center;
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Header -->
+  <header>
+    <div class="logo">
+      <i class="fas fa-graduation-cap"></i> EduRisk AI
+    </div>
+    <nav>
+      <a href="{{ url_for('home') }}">🏠 Home</a>
+      <a href="{{ url_for('dashboard') }}">📊 Dashboard</a>
+      <a href="{{ url_for('students') }}">👨‍🎓 Students</a>
+      <a href="{{ url_for('reports') }}">📈 Reports</a>
+      <a href="{{ url_for('settings') }}">⚙️ Settings</a>
+      <a href="{{ url_for('help_page') }}">❓ Help</a>
+      <a href="{{ url_for('logout') }}">👤 Logout</a>
+    </nav>
+    <div class="profile">
+      <span>John Doe</span>
+      <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile Pic"/>
+      <i class="fas fa-sign-out-alt"></i>
+    </div>
+  </header>
+
+  <!-- ✅ Main Content -->
+  <div class="dashboard">
+    <h2>B.Tech Student Population Overview</h2>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Total Students</h3>
+        <div class="value">480 👥</div>
+        <span>All Branches</span>
+      </div>
+      <div class="card">
+        <h3>New Admissions</h3>
+        <div class="value" style="color: green">120 ➕</div>
+        <span>1st Year</span>
+      </div>
+      <div class="card">
+        <h3>Final Year</h3>
+        <div class="value" style="color: red">115 🎓</div>
+        <span>8th Semester</span>
+      </div>
+      <div class="card">
+        <h3>Branch Transfers</h3>
+        <div class="value" style="color: goldenrod">8 🔄</div>
+        <span>This Semester</span>
+      </div>
+    </div>
+
+    <div class="branch-distribution">
+      <div class="branch-box">
+        <h3>Branch-wise Distribution</h3>
+        <div class="branch"> Computer Science - 160 students
+          <div class="bar bar-cse"><span></span></div>
+        </div>
+        <div class="branch"> Electronics - 120 students
+          <div class="bar bar-ece"><span></span></div>
+        </div>
+        <div class="branch"> Electrical - 100 students
+          <div class="bar bar-eee"><span></span></div>
+        </div>
+        <div class="branch"> Mechanical - 100 students
+          <div class="bar bar-me"><span></span></div>
+        </div>
+        <div class="branch"> civil - 100 students
+          <div class="bar bar-me"><span></span></div>
+        </div>
+      </div>
+
+      <div class="enroll-box">
+        <h3>Recent Enrollments</h3>
+        <div class="enroll-item">
+          <div> Student 1<br><span>CSE - Sem 1</span></div>
+          <span>Rank: 156</span>
+        </div>
+        <div class="enroll-item">
+          <div> Student 2<br><span>ECE - Sem 1</span></div>
+          <span>Rank: 245</span>
+        </div>
+        <div class="enroll-item">
+          <div> Student 3<br><span>EEE - Sem 1</span></div>
+          <span>Rank: 312</span>
+        </div>
+        <div class="enroll-item">
+          <div> Student 4<br><span>ME - Sem 1</span></div>
+          <span>Rank: 425</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-bold text-gray-800">Students</h1>
+        <div class="flex gap-4">
+            <select id="departmentFilter" class="filter-select">
+                <option value="">All Departments</option>
+                {% for dept in departments %}
+                <option value="{{ dept }}">{{ dept }}</option>
+                {% endfor %}
+            </select>
+            <select id="riskFilter" class="filter-select">
+                <option value="">All Students</option>
+                <option value="At Risk">At Risk Students</option>
+                <option value="Not At Risk">Not At Risk Students</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for student in students %}
+        <div class="card">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <h2 class="text-xl font-semibold text-gray-800">{{ student.First_Name }} {{ student.Last_Name }}</h2>
+                    <p class="text-gray-600">{{ student.Department }}</p>
+                </div>
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold {% if student.Grade == 'F' %}text-red-500{% elif student.Grade == 'D' %}text-orange-500{% else %}text-green-500{% endif %}">{{ student.Grade }}</span>
+                </div>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="flex justify-between text-gray-600">
+                    <span>Attendance</span>
+                    <span>{{ student.Attendance }}%</span>
+                </div>
+                <div class="flex justify-between text-gray-600">
+                    <span>Midterm Score</span>
+                    <span>{{ student.Midterm_Score }}</span>
+                </div>
+                <div class="flex justify-between text-gray-600">
+                    <span>Final Score</span>
+                    <span>{{ student.Final_Score }}</span>
+                </div>
+                <div class="flex justify-between text-gray-600">
+                    <span>Risk Score</span>
+                    <span class="risk-score {% if student.Risk_Score >= 0.5 %}risk-high{% else %}risk-low{% endif %}">{{ "%.2f"|format(student.Risk_Score * 100) }}%</span>
+                </div>
+            </div>
+            
+            <div class="mt-6">
+                <a href="{{ url_for('student_details', student_id=student.Student_ID) }}" class="btn btn-primary">
+                    View Details
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+  </div>
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Help Center</a>
+      </div>
+      <div class="footer-column">
+        <h4>Follow Us</h4>
+        <p>📘 Facebook&nbsp;&nbsp;🐦 Twitter&nbsp;&nbsp;🔗 LinkedIn</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 EduRisk AI. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const departmentFilter = document.getElementById('departmentFilter');
+      const riskFilter = document.getElementById('riskFilter');
+      const studentCards = document.querySelectorAll('.card');
+
+      function filterStudents() {
+        const selectedDept = departmentFilter.value;
+        const selectedRisk = riskFilter.value;
+
+        studentCards.forEach(card => {
+          const student = card.querySelector('h2').textContent;
+          const dept = card.querySelector('.text-gray-600').textContent;
+          const riskScore = parseFloat(card.querySelector('.risk-score').textContent);
+          
+          let show = true;
+          
+          if (selectedDept && dept !== selectedDept) {
+            show = false;
+          }
+          
+          if (selectedRisk && selectedRisk !== 'All Students') {
+            if ((selectedRisk === 'At Risk' && riskScore < 50) || 
+               (selectedRisk === 'Not At Risk' && riskScore >= 50)) {
+              show = false;
+            }
+          }
+          
+          card.style.display = show ? 'block' : 'none';
+        });
+      }
+
+      departmentFilter.addEventListener('change', filterStudents);
+      riskFilter.addEventListener('change', filterStudents);
+    });
+  </script>
+</body>
+</html>

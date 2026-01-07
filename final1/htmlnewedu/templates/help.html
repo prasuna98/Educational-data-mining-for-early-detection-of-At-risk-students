@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Help Center - EduRisk AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', sans-serif;
+    }
+
+    header {
+      background-color: #56416d;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 40px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .logo i {
+      margin-right: 10px;
+      font-size: 24px;
+      color: #ffd97d;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ffd97d;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .profile img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+    }
+
+    footer {
+      background-color: #3e2e4d;
+      color: white;
+      padding: 40px 20px;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 40px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 15px;
+      font-size: 18px;
+      color: #ffd97d;
+    }
+
+    .footer-column p,
+    .footer-column a {
+      font-size: 14px;
+      color: #ddd;
+      text-decoration: none;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .socials {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .socials i {
+      font-size: 18px;
+      margin: 0 10px;
+      color: #ffd97d;
+      transition: transform 0.3s ease;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 14px;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- ✅ Sticky Header -->
+  <header>
+    <div class="logo">
+      <i class="fas fa-graduation-cap"></i> EduRisk AI
+    </div>
+    <nav>
+      <a href="{{ url_for('home') }}">🏠 Home</a>
+      <a href="{{ url_for('dashboard') }}">📊 Dashboard</a>
+      <a href="{{ url_for('students') }}">👨‍🎓 Students</a>
+      <a href="{{ url_for('reports') }}">📈 Reports</a>
+      <a href="{{ url_for('settings') }}">⚙️ Settings</a>
+      <a href="{{ url_for('help_page') }}">❓ Help</a>
+      <a href="{{ url_for('logout') }}">👤 Logout</a>
+    </nav>
+    <div class="profile">
+      <span>John Doe</span>
+      <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile Pic"/>
+      <i class="fas fa-sign-out-alt"></i>
+    </div>
+  </header>
+
+  <!-- ✅ Help Center Content -->
+  <div class="px-6 py-10 max-w-7xl mx-auto">
+    <h1 class="text-3xl font-bold mb-6">Help Center</h1>
+
+    <!-- Search -->
+    <div class="bg-indigo-600 text-white p-6 rounded-xl shadow mb-10">
+      <h2 class="text-2xl font-semibold mb-4">How can we help you?</h2>
+      <div class="relative">
+        <input 
+          type="text"
+          placeholder="🔍 Search for help..." 
+          class="w-full rounded-md p-3 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+        />
+      </div>
+    </div>
+
+    <!-- Help Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+      <div class="bg-white rounded-xl shadow p-6 hover:shadow-md transition">
+        <div class="flex items-start space-x-3">
+          <div class="text-indigo-600 text-3xl">📘</div>
+          <div>
+            <h3 class="text-lg font-semibold">Documentation</h3>
+            <p class="text-sm text-gray-600 mt-1">Detailed guides and documentation for all features.</p>
+            <a href="#" class="text-indigo-600 text-sm font-medium inline-block mt-2">Learn more →</a>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow p-6 hover:shadow-md transition">
+        <div class="flex items-start space-x-3">
+          <div class="text-indigo-600 text-3xl">💬</div>
+          <div>
+            <h3 class="text-lg font-semibold">Community Support</h3>
+            <p class="text-sm text-gray-600 mt-1">Connect with other users and share experiences.</p>
+            <a href="#" class="text-indigo-600 text-sm font-medium inline-block mt-2">Join community →</a>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow p-6 hover:shadow-md transition">
+        <div class="flex items-start space-x-3">
+          <div class="text-indigo-600 text-3xl">📞</div>
+          <div>
+            <h3 class="text-lg font-semibold">Contact Support</h3>
+            <p class="text-sm text-gray-600 mt-1">Get help from our dedicated support team.</p>
+            <a href="#" class="text-indigo-600 text-sm font-medium inline-block mt-2">Contact us →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="bg-white rounded-xl shadow p-6">
+      <h2 class="text-xl font-semibold mb-4">❓ Frequently Asked Questions</h2>
+      <ul class="space-y-3 text-sm text-gray-800">
+        <li>• How do I interpret the risk assessment scores?</li>
+        <li>• How can I reset my password?</li>
+        <li>• Where can I find feature tutorials?</li>
+        <li>• How do I update my user profile?</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ✅ Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h4>About EduRisk</h4>
+        <p>EduRisk AI helps identify at-risk students early through intelligent data analytics to improve academic outcomes.</p>
+      </div>
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <a href="#">Home</a>
+        <a href="#">Dashboard</a>
+        <a href="#">Reports</a>
+        <a href="#">Help Center</a>
+      </div>
+      <div class="footer-column">
+        <h4>Contact Us</h4>
+        <p>Email: support@edurisk.ai</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Hyderabad, Telangana</p>
+      </div>
+    </div>
+    <div class="socials">
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <div class="copyright">
+      &copy; 2025 EduRisk AI. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
